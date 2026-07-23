@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap');
+  body { margin: 0; background: oklch(0.16 0.02 55); }
+  a { color: oklch(0.82 0.11 80); }
+  a:hover { color: oklch(0.9 0.1 80); }
+  input::placeholder { color: oklch(0.6 0.02 55); }
+  @keyframes thread-drift-1 { 0% { stroke-dashoffset: 900; } 100% { stroke-dashoffset: 0; } }
+  @keyframes thread-drift-2 { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 900; } }
+  @keyframes thread-float { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(-14px, 18px); } }
+</style>
+</helmet>
+<div style="min-height:100vh; position:relative; overflow:hidden; background: radial-gradient(ellipse at 30% 0%, oklch(0.2 0.025 55) 0%, oklch(0.14 0.018 55) 60%, oklch(0.11 0.015 55) 100%); font-family:'Nunito Sans', sans-serif; display:flex; justify-content:center; padding:clamp(28px,8vw,56px) clamp(12px,4vw,20px); box-sizing:border-box;">
+
+  <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" viewBox="0 0 840 1000" preserveAspectRatio="none">
+    <path d="M -50 120 C 150 60, 250 220, 420 160 C 590 100, 680 260, 900 200" stroke="oklch(0.6 0.09 80 / 0.35)" stroke-width="1.5" fill="none" stroke-dasharray="14 10" style="animation: thread-drift-1 26s linear infinite;"></path>
+    <path d="M -50 500 C 180 430, 260 620, 460 560 C 660 500, 720 680, 900 620" stroke="oklch(0.6 0.09 80 / 0.28)" stroke-width="1.5" fill="none" stroke-dasharray="10 14" style="animation: thread-drift-2 32s linear infinite;"></path>
+    <path d="M -50 880 C 160 830, 300 960, 480 900 C 640 850, 740 970, 900 920" stroke="oklch(0.6 0.09 80 / 0.22)" stroke-width="1.5" fill="none" stroke-dasharray="16 12" style="animation: thread-drift-1 38s linear infinite;"></path>
+  </svg>
+
+  <div style="width:100%; max-width:840px; position:relative; border:1.5px solid oklch(0.6 0.09 80 / 0.55); border-radius:28px; padding:clamp(32px,7vw,56px) clamp(20px,6vw,48px) clamp(28px,6vw,48px); box-sizing:border-box; box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);">
+
+    <div style="position:absolute; top:-18px; left:-18px; width:36px; height:36px; border-radius:50%; border:1.5px solid oklch(0.6 0.09 80 / 0.6); background:oklch(0.14 0.018 55); display:flex; align-items:center; justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="oklch(0.78 0.1 80)"></path></svg>
+    </div>
+    <div style="position:absolute; top:-18px; right:-18px; width:36px; height:36px; border-radius:50%; border:1.5px solid oklch(0.6 0.09 80 / 0.6); background:oklch(0.14 0.018 55); display:flex; align-items:center; justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="oklch(0.78 0.1 80)"></path></svg>
+    </div>
+
+    <div style="text-align:center;">
+      <h1 style="font-family:'Poppins', sans-serif; font-weight:800; font-size:clamp(28px,6vw,42px); line-height:1.15; color:oklch(0.85 0.1 80); margin:0 0 16px;">Let's Find Your Invisible Thread</h1>
+      <p style="font-size:15px; color:oklch(0.65 0.015 55); margin:0 0 20px;">A talk on courage, calling, and the story only you can tell.</p>
+      <p style="font-size:clamp(15px,3.6vw,18px); line-height:1.6; color:oklch(0.82 0.015 55); max-width:560px; margin:0 auto;">Drop your email and I'll send the printable Thread Check PDF straight to your inbox.</p>
+    </div>
+
+    <div style="margin-top:44px; padding-top:40px; border-top:1px solid oklch(0.6 0.09 80 / 0.3);">
+      <div style="max-width:560px; margin:0 auto; text-align:center;">
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; color:oklch(0.85 0.1 80); margin-bottom:8px;">Thank you!</div>
+          <p style="font-size:15px; color:oklch(0.82 0.015 55); margin:0 0 18px;">You're all set — grab the Thread Check worksheet below.</p>
+          <a href="thread-check-worksheet.pdf" download="true" style="display:inline-block; padding:13px 26px; border-radius:10px; background:oklch(0.78 0.1 80); color:oklch(0.16 0.02 55); font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; text-decoration:none;">Download the PDF</a>
+        </sc-if>
+        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; color:oklch(0.85 0.1 80); margin-bottom:6px;">Get the worksheet</div>
+          <p style="font-size:15px; color:oklch(0.8 0.015 55); margin:0 0 16px;">Drop your email and I'll send the printable Thread Check PDF straight to your inbox.</p>
+          <form style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;" onSubmit="{{ handleSubmit }}">
+            <input type="email" required="true" placeholder="you@email.com" value="{{ email }}" onChange="{{ onEmailChange }}" style="flex:1; min-width:200px; padding:13px 16px; border-radius:10px; border:1px solid oklch(0.6 0.09 80 / 0.5); background:oklch(0.18 0.015 55); color:oklch(0.9 0.01 55); font-size:15px; outline:none;"></input>
+            <button type="submit" disabled="{{ sending }}" style="padding:13px 24px; border-radius:10px; border:none; background:oklch(0.78 0.1 80); color:oklch(0.16 0.02 55); font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; cursor:pointer;">Send it to me</button>
+          </form>
+          <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:13px; color:oklch(0.68 0.12 30); margin:10px 0 0;">Something went wrong — try again in a moment.</p>
+          </sc-if>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:44px; padding-top:28px; border-top:1px solid oklch(0.6 0.09 80 / 0.25);">
+      <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:17px; color:oklch(0.85 0.1 80);">Racquel Collier</div>
+      <p style="font-size:14px; line-height:1.6; color:oklch(0.72 0.015 55); max-width:520px; margin:8px auto 0;">Racquel Collier has been a DJ, a real estate developer, and a TEDx speaker — three very different jobs held together by one invisible thread: a lifelong obsession with what makes a room feel like it belongs to the people in it. She leads Caliber Real Estate in Greenville, SC, where that obsession has a day job.</p>
+      <div style="display:flex; justify-content:center; gap:14px; margin-top:18px;">
+        <a href="https://www.linkedin.com/in/racquelec/" target="_blank" rel="noopener" aria-label="LinkedIn" style="width:34px; height:34px; border-radius:8px; border:1px solid oklch(0.6 0.09 80 / 0.5); display:flex; align-items:center; justify-content:center; text-decoration:none;">
+          <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:14px; color:oklch(0.82 0.1 80);">in</span>
+        </a>
+        <a href="https://calibersouthcarolina.com" target="_blank" rel="noopener" aria-label="Website" style="width:34px; height:34px; border-radius:8px; border:1px solid oklch(0.6 0.09 80 / 0.5); display:flex; align-items:center; justify-content:center; text-decoration:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="oklch(0.82 0.1 80)" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path></svg>
+        </a>
+      </div>
+      <a href="https://www.youtube.com/watch?v=EKI4nnD76_U&t=167s" target="_blank" rel="noopener" style="font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; color:oklch(0.82 0.1 80); margin-top:22px; display:inline-block; text-decoration:none;">Watch my original TEDx talk →</a>
+      <div style="font-size:13px; color:oklch(0.65 0.015 55); margin-top:6px;">A talk on courage, calling, and the story only you can tell.</div>
+      <div style="font-size:12px; color:oklch(0.55 0.015 55); margin-top:14px;">yourinvisiblethread.com</div>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID"; // TODO: swap in your real Formspree endpoint
+
+class Component extends DCLogic {
+  state = { email: '', submitted: false, error: false, sending: false };
+  renderVals() {
+    const email = this.state.email;
+    return {
+      email,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      sending: this.state.sending,
+      error: this.state.error,
+      onEmailChange: (e) => this.setState({ email: e.target.value }),
+      handleSubmit: (e) => {
+        e.preventDefault();
+        this.setState({ sending: true, error: false });
+        fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        }).then((res) => {
+          if (res.ok) {
+            this.setState({ submitted: true, sending: false });
+          } else {
+            this.setState({ error: true, sending: false });
+          }
+        }).catch(() => {
+          this.setState({ error: true, sending: false });
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
